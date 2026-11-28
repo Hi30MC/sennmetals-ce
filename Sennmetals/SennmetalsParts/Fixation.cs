@@ -70,8 +70,8 @@ public static class FixationGlyph
 
 
         // Logger.Log("check dragging");
-        PartDraggingInputMode drag = (PartDraggingInputMode)mode;
-        if (((List<PartDraggingInputMode.DraggedPart>)typeof(PartDraggingInputMode).GetField("draggedParts", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(drag)).Any((d) => d.part == part))
+        patch_PartDraggingInputMode drag = (patch_PartDraggingInputMode)mode;
+        if (drag.draggedParts.Any((d)=> d.part == part))
         {
             // we are dragging, and this part is in it.
             goto FixationDrawing;
@@ -80,7 +80,7 @@ public static class FixationGlyph
     NetRemoval:
         for (int i = 0; i < nettingHexes.Length; i++)
         {
-            if (OccupiedHexes.Contains(part.InFrontBy(nettingHexes[i])))
+            if (OccupiedHexes.Contains(part.GlobalPosFromLocal(nettingHexes[i])))
             {
                 // if hex contains a part, disable it
                 invertedNetMask |= 1 << i;
@@ -96,7 +96,7 @@ public static class FixationGlyph
         {
             foreach (Molecule m in editor.GetSimulation().GetMolecules())
             {
-                if (m.GetAtoms().Count == 1 && m.GetAtoms().TryGetValue(part.InFrontBy(h), out Atom a))
+                if (m.GetAtoms().Count == 1 && m.GetAtoms().TryGetValue(part.GlobalPosFromLocal(h), out Atom a))
                 {
                     // Logger.Log("if atom on top?");
                     AtomType aT = a.atomType;
@@ -227,11 +227,11 @@ public static class FixationGlyph
         if (first)
         {
             // Logger.Log("fixation found");
-            HexIndex hLeft = part.InFrontBy(FixationHole1Hex);
-            HexIndex hCenter = part.InFrontBy(FixationHole2Hex);
-            HexIndex hRight = part.InFrontBy(FixationHole3Hex);
-            HexIndex iZ = part.InFrontBy(FixationZephironIrisHex);
-            HexIndex iN = part.InFrontBy(FixationNeumetalIrisHex);
+            HexIndex hLeft = part.GlobalPosFromLocal(FixationHole1Hex);
+            HexIndex hCenter = part.GlobalPosFromLocal(FixationHole2Hex);
+            HexIndex hRight = part.GlobalPosFromLocal(FixationHole3Hex);
+            HexIndex iZ = part.GlobalPosFromLocal(FixationZephironIrisHex);
+            HexIndex iN = part.GlobalPosFromLocal(FixationNeumetalIrisHex);
 
             if (sim.FindAtom(iZ).HasValue()
                 || sim.FindAtom(iN).HasValue()) // blocked
@@ -259,7 +259,7 @@ public static class FixationGlyph
                 return false;
             }
             // Logger.Log("Valid Output");
-            Logger.Log(output.ToString());
+            // Logger.Log(output.ToString());
 
             hLeftAtom.molecule.RemoveAtom(hLeftAtom.pos);
             hCenterAtom.molecule.RemoveAtom(hCenterAtom.pos);
@@ -278,7 +278,7 @@ public static class FixationGlyph
             pss.isProcessing = true;
             pss.processingAtoms = new AtomType[2] { ImportManager.NeuvolicsAtoms.GetZephiron(), output };
             // Logger.Log("sent to render");
-            ImportManager.NeuvolicsSounds.GetFixationSound().PlaySound(sim.solutionEditor.method_506());
+            ImportManager.NeuvolicsSounds.GetFixationSound().PlaySound(sim.solutionEditor.GetVolumeMultiplier());
             // Logger.Log("sound played");
             return true;
         } else if (pss.isProcessing)

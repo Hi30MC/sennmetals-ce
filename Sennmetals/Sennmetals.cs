@@ -1,4 +1,5 @@
 using Quintessential;
+using Quintessential.Logging;
 using SennmetalsUtil;
 
 namespace Sennmetals;
@@ -8,14 +9,14 @@ internal class Sennmetals : QuintessentialMod {
     public static Sennmetals Instance { get; }
 
     public override void Load() {
-        Logger.Log("Sennmetals: Opposing cultural norms!");
+        Instance.Log.Log(LogLevel.Info, "Sennmetals: Opposing cultural norms!");
     }
 
     public override void LoadContent() {
-        Logger.Log("Sennmetals: Holding a mirror to the Neumetals...");
+        Instance.Log.Log(LogLevel.Info, "Sennmetals: Holding a mirror to the Neumetals...");
         Atoms.LoadAtoms();
         ExportManager.ExportAtoms();
-        Logger.Log("Sennmetals: Neumetals crying at their reflection, transition done!");
+        Instance.Log.Log(LogLevel.Info, "Sennmetals: Neumetals crying at their reflection, transition done!");
     }
     public override void LoadCompatContent() {
         if (QuintessentialLoader.IsModPresent("neuvolics")) {
@@ -28,6 +29,6 @@ internal class Sennmetals : QuintessentialMod {
 
     public override void PostLoad() { }
     public override void Unload() {
-        Logger.Log("Sennmetals: Senneumetals going to bed, o lape pona!");
+        Instance.Log.Log(LogLevel.Info, "Sennmetals: Senneumetals going to bed, o lape pona!");
     }
 }
