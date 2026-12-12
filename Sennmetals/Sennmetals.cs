@@ -22,6 +22,7 @@ internal class Sennmetals : QuintessentialMod {
         if (QuintessentialLoader.IsModPresent("neuvolics")) {
             ImportManager.ImportNeuvolics();
             Parts.AddPartTypes();
+            Parts.EnableTriplex();
             GlyphLUT.GenerateLUTs();
         }
     }

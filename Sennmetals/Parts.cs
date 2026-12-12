@@ -26,4 +26,14 @@ internal static class Parts {
         // change cycle method
         Fixation.CycleDelegate = new(PartCycleExecutionType.Normal, FixationGlyph.OnCycle);
     }
+
+    public static void EnableTriplex()
+    {
+        PartTypes.triplexBonder.bonders[0].uniqueAtoms.Add(Atoms.rofor);
+        PartTypes.triplexBonder.bonders[0].uniqueAtoms.Add(Atoms.sordi);
+        PartTypes.triplexBonder.bonders[1].uniqueAtoms.Add(Atoms.rofor);
+        PartTypes.triplexBonder.bonders[1].uniqueAtoms.Add(Atoms.sordi);
+        PartTypes.triplexBonder.bonders[2].uniqueAtoms.Add(Atoms.rofor);
+        PartTypes.triplexBonder.bonders[2].uniqueAtoms.Add(Atoms.sordi);
+    }
 }
